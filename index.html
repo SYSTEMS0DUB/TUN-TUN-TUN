@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>tun tuun</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            background-image: radial-gradient(#1a1a1a 1px, transparent 1px);
+            background-size: 40px 40px;
+            font-family: 'Inter', 'Segoe UI', 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+            color: #f0f0f0;
+            padding: 1rem;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 2rem 1rem;
+            }
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .dark-card {
+            background: #0b0b0b;
+            border: 1px solid #2c2c2c;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.03) inset;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        @media (min-width: 768px) {
+            .dark-card {
+                border-radius: 2rem;
+            }
+        }
+        
+        .dark-card:hover {
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: 0 0 20px rgba(255,255,255,0.05);
+        }
+
+        /* ТРИ ФОТОГРАФИИ В РЯД */
+        .top-photos {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 0.75rem 0.5rem 0.75rem;
+            flex-wrap: wrap;
+            background: #030303;
+        }
+        
+        @media (min-width: 480px) {
+            .top-photos {
+                gap: 1rem;
+                padding: 1.5rem 1rem 0.5rem 1rem;
+            }
+        }
+        
+        .photo-item {
+            flex: 1;
+            min-width: 70px;
+            max-width: 100px;
+            text-align: center;
+        }
+        
+        @media (min-width: 480px) {
+            .photo-item {
+                min-width: 80px;
+                max-width: 120px;
+            }
+        }
+        
+        .photo-item img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 0.8rem;
+            border: 1px solid #2c2c2c;
+            transition: all 0.3s ease;
+        }
+        
+        @media (min-width: 768px) {
+            .photo-item img {
+                border-radius: 1rem;
+            }
+        }
+        
+        .photo-item img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255,255,255,0.15);
+            border-color: #5a5a5a;
+        }
+
+        .section {
+            padding: 1.25rem 1rem;
+            border-bottom: 1px solid #1f1f1f;
+        }
+        
+        @media (min-width: 768px) {
+            .section {
+                padding: 2rem 2rem;
+            }
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .header {
+            text-align: center;
+            background: #030303;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: #1c1c1c;
+            padding: 0.25rem 0.75rem;
+            border-radius: 40px;
+            color: #aaaaaa;
+            margin-bottom: 0.75rem;
+            border: 0.5px solid #2c2c2c;
+            transition: all 0.3s ease;
+        }
+        
+        @media (min-width: 768px) {
+            .badge {
+                font-size: 0.7rem;
+                padding: 0.3rem 1rem;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        .badge:hover {
+            background: #2a2a2a;
+            box-shadow: 0 0 8px rgba(255,255,255,0.15);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(120deg, #ffffff, #a0a0a0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (min-width: 480px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 3.2rem;
+            }
+        }
+
+        .subhead {
+            font-size: 0.8rem;
+            color: #7a7a7a;
+            font-weight: 400;
+            border-top: 1px solid #222;
+            display: inline-block;
+            padding-top: 0.6rem;
+        }
+        
+        @media (min-width: 768px) {
+            .subhead {
+                font-size: 1rem;
+                padding-top: 0.8rem;
+            }
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        @media (min-width: 480px) {
+            .stats-grid {
+                gap: 1rem;
+                margin: 1.5rem 0;
+            }
+        }
+
+        .stat-item {
+            background: #0f0f0f;
+            flex: 1;
+            padding: 0.75rem;
+            border-radius: 1rem;
+            text-align: center;
+            border: 0.5px solid #242424;
+            transition: all 0.3s ease;
+        }
+        
+        @media (min-width: 768px) {
+            .stat-item {
+                padding: 1rem;
+                border-radius: 1.2rem;
+            }
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-3px);
+            border-color: #5a5a5a;
+            box-shadow: 0 5px 12px rgba(255,255,255,0.05);
+            background: #141414;
+        }
+
+        .stat-number {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: white;
+            font-family: monospace;
+        }
+        
+        @media (min-width: 768px) {
+            .stat-number {
+                font-size: 1.7rem;
+            }
+        }
+
+        .stat-label {
+            font-size: 0.6rem;
+            color: #6a6a6a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        @media (min-width: 768px) {
+            .stat-label {
+                font-size: 0.7rem;
+            }
+        }
+
+        .progress-container {
+            margin: 1.25rem 0 0.75rem;
+        }
+        
+        @media (min-width: 768px) {
+            .progress-container {
+                margin: 2rem 0 1rem;
+            }
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            margin-bottom: 0.4rem;
+            color: #aaa;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .progress-label {
+                font-size: 0.8rem;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        .progress-bar-bg {
+            background: #1e1e1e;
+            border-radius: 100px;
+            height: 10px;
+            overflow: hidden;
+        }
+        
+        @media (min-width: 768px) {
+            .progress-bar-bg {
+                height: 12px;
+            }
+        }
+
+        .progress-fill {
+            width: 13.33%;
+            height: 100%;
+            background: #ffffff;
+            border-radius: 100px;
+            box-shadow: 0 0 6px rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .progress-container:hover .progress-fill {
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .statement-short {
+            font-size: 0.8rem;
+            line-height: 1.4;
+            color: #b0b0b0;
+            margin: 0.75rem 0;
+            text-align: center;
+        }
+        
+        @media (min-width: 768px) {
+            .statement-short {
+                font-size: 0.9rem;
+                margin: 1rem 0;
+            }
+        }
+
+        .legal-note {
+            background: #0a0a0a;
+            border-left: 3px solid #c0c0c0;
+            padding: 0.8rem;
+            margin: 0.75rem 0;
+            text-align: left;
+            transition: all 0.3s ease;
+            border-radius: 0 0.8rem 0.8rem 0;
+        }
+        
+        @media (min-width: 768px) {
+            .legal-note {
+                padding: 1.2rem;
+                margin: 1rem 0;
+                border-radius: 0 1rem 1rem 0;
+            }
+        }
+        
+        .legal-note:hover {
+            border-left-color: #ffffff;
+            background: #0f0f0f;
+        }
+
+        .legal-note strong {
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            font-size: 0.7rem;
+        }
+        
+        @media (min-width: 768px) {
+            .legal-note strong {
+                font-size: 0.85rem;
+            }
+        }
+
+        .legal-note-text {
+            font-size: 0.7rem;
+            line-height: 1.4;
+            color: #dddddd;
+            font-weight: 500;
+        }
+        
+        @media (min-width: 768px) {
+            .legal-note-text {
+                font-size: 0.85rem;
+            }
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: #202020;
+            margin: 0.75rem 0;
+        }
+        
+        @media (min-width: 768px) {
+            hr {
+                margin: 1rem 0;
+            }
+        }
+
+        .pay-block {
+            text-align: center;
+            background: #080808;
+        }
+
+        .pay-button {
+            background: linear-gradient(135deg, #ffffff, #e0e0e0);
+            color: #000000;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            width: 100%;
+            border-radius: 2.5rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 12px rgba(255,255,255,0.15);
+            margin-bottom: 0.75rem;
+        }
+        
+        @media (min-width: 768px) {
+            .pay-button {
+                font-size: 1.4rem;
+                padding: 1rem 1.8rem;
+                border-radius: 3rem;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        .pay-button:hover {
+            background: linear-gradient(135deg, #ffffff, #f0f0f0);
+            box-shadow: 0 0 20px rgba(255,255,255,0.25);
+            transform: scale(1.01);
+        }
+        
+        .pay-button:active {
+            transform: scale(0.98);
+        }
+
+        .card-container {
+            background: #121212;
+            border-radius: 1.2rem;
+            padding: 0.6rem 1rem;
+            display: inline-block;
+            border: 1px solid #2c2c2c;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        @media (min-width: 768px) {
+            .card-container {
+                border-radius: 1.5rem;
+                padding: 0.8rem 1.2rem;
+            }
+        }
+
+        .card-container:hover {
+            background: #1a1a1a;
+            border-color: #ffffff;
+            box-shadow: 0 0 12px rgba(255,255,255,0.1);
+            transform: scale(1.02);
+        }
+
+        .card-label {
+            font-size: 0.6rem;
+            letter-spacing: 1px;
+            color: #999;
+            margin-bottom: 0.2rem;
+            transition: color 0.3s ease;
+        }
+        
+        @media (min-width: 768px) {
+            .card-label {
+                font-size: 0.7rem;
+                margin-bottom: 0.3rem;
+            }
+        }
+        
+        .card-container:hover .card-label {
+            color: #ccc;
+        }
+
+        .card-number {
+            font-family: monospace;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            user-select: all;
+        }
+        
+        @media (min-width: 768px) {
+            .card-number {
+                font-size: 1.2rem;
+            }
+        }
+
+        .copy-hint {
+            font-size: 0.5rem;
+            color: #5a5a5a;
+            margin-top: 0.2rem;
+            transition: color 0.3s ease;
+        }
+        
+        @media (min-width: 768px) {
+            .copy-hint {
+                font-size: 0.6rem;
+                margin-top: 0.3rem;
+            }
+        }
+        
+        .card-container:hover .copy-hint {
+            color: #888;
+        }
+
+        .gift-section {
+            text-align: center;
+            background: #050505;
+            border-top: 1px solid #1a1a1a;
+        }
+        
+        .gift-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #ccc;
+        }
+        
+        @media (min-width: 768px) {
+            .gift-title {
+                font-size: 1.1rem;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        .gift-desc {
+            font-size: 0.7rem;
+            color: #888;
+            margin-bottom: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .gift-desc {
+                font-size: 0.8rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+        
+        .fake-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+        
+        @media (min-width: 480px) {
+            .fake-form {
+                gap: 0.8rem;
+                max-width: 300px;
+            }
+        }
+        
+        .fake-form input {
+            background: #121212;
+            border: 1px solid #2c2c2c;
+            border-radius: 2rem;
+            padding: 0.6rem 0.8rem;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        @media (min-width: 768px) {
+            .fake-form input {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        .fake-form input:focus {
+            outline: none;
+            border-color: #5a5a5a;
+            box-shadow: 0 0 8px rgba(255,255,255,0.1);
+        }
+        
+        .gift-button {
+            background: #1a1a1a;
+            border: 1px solid #3a3a3a;
+            border-radius: 2rem;
+            padding: 0.6rem;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        @media (min-width: 768px) {
+            .gift-button {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        .gift-button:hover {
+            background: #2a2a2a;
+            border-color: #6a6a6a;
+            transform: scale(1.02);
+        }
+        
+        .gift-message {
+            margin-top: 0.8rem;
+            font-size: 0.7rem;
+            min-height: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .gift-message {
+                margin-top: 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* ПЛАВАЮЩИЙ МЕМ В ЛЕВОМ НИЖНЕМ УГЛУ */
+        .floating-meme {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #000000;
+            border: 2px solid #ff3333;
+            border-radius: 1rem;
+            padding: 0.6rem 1rem;
+            color: #ff3333;
+            font-weight: 800;
+            font-size: 0.85rem;
+            font-family: monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            box-shadow: 0 0 20px rgba(255,51,51,0.3);
+            white-space: nowrap;
+        }
+        
+        @media (max-width: 480px) {
+            .floating-meme {
+                bottom: 10px;
+                left: 10px;
+                font-size: 0.65rem;
+                padding: 0.4rem 0.8rem;
+                white-space: normal;
+                max-width: 180px;
+                text-align: center;
+            }
+        }
+        
+        .floating-meme.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c2c2c;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-family: monospace;
+            z-index: 999;
+            opacity: 0;
+            transition: 0.2s;
+            pointer-events: none;
+        }
+        
+        @media (min-width: 768px) {
+            .toast-msg {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        .footnote {
+            font-size: 0.6rem;
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #3a3a3a;
+        }
+        
+        @media (min-width: 768px) {
+            .footnote {
+                font-size: 0.7rem;
+                margin-top: 2rem;
+            }
+        }
+
+        .tun-mono {
+            font-family: monospace;
+            font-size: 0.8rem;
+            margin-top: 0.8rem;
+            letter-spacing: 2px;
+            color: #3a3a3a;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        @media (min-width: 768px) {
+            .tun-mono {
+                font-size: 1rem;
+                margin-top: 1rem;
+                letter-spacing: 3px;
+            }
+        }
+        
+        .tun-mono:hover {
+            color: #6a6a6a;
+            letter-spacing: 3px;
+        }
+        
+        @media (min-width: 768px) {
+            .tun-mono:hover {
+                letter-spacing: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="dark-card">
+        <!-- ТРИ ФОТОГРАФИИ В РЯД -->
+        <div class="top-photos">
+            <div class="photo-item">
+                <img src="https://sun9-47.userapi.com/s/v1/ig2/5Er74XkaJ_QuPNC893xjWeLTrvdFMu_o8_hIccg6is5GjAFPjHI0yKf5JXF4bJHR3RDfQiISzCE8FXe6_901vTNL.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1086x1448&from=bu&u=YviK3lVRBxB3XmqpKM5Vn4QxHzxsmt7AmntNBv7uQPA&cs=1086x0" alt="image 1">
+            </div>
+            <div class="photo-item">
+                <img src="https://sun9-59.userapi.com/s/v1/ig2/EnxlR2oJcVb2P70Jt23Sb6e2T06IvstNTePvSA2VWnaBWVFcFvfa1JTN8jB4e_XOHnLBJdspQQskTxAWw1ZYp7p8.jpg?quality=95&as=32x23,48x35,72x52,108x79,160x116,240x175,360x262,480x349,540x393,640x466,720x524,1080x786,1280x932,1440x1048,1470x1070&from=bu&u=USKJgwNbeWE4--Ob-nBMzVPHuMwOEyWgxX03VvXMaTY&cs=1470x0" alt="image 2">
+            </div>
+            <div class="photo-item">
+                <img src="https://sun9-59.userapi.com/s/v1/ig2/91M-mWpKWIm7qdRvNZFC2YNmvX7IopeKAthLAa4opocx15n679Vh5ClxTQ7RSD2iBn0WTHltz7DfgfQHW4PZYawe.jpg?quality=95&as=32x29,48x44,72x66,108x99,160x146,240x219,360x328,480x438,540x493,640x584,720x657,1080x985,1280x1168,1313x1198&from=bu&cs=1313x0" alt="image 3">
+            </div>
+        </div>
+        
+        <div class="section header">
+            <div class="badge">tun tuun</div>
+            <h1>tun tuun</h1>
+            <div class="subhead">tun tuun · tun tuun</div>
+        </div>
+
+        <div class="section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">tun</div>
+                    <div class="stat-label">tuun</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">tuun</div>
+                    <div class="stat-label">tun</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">tun tuun</div>
+                    <div class="stat-label">tun tuun</div>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>tun tuun</span>
+                    <span><strong>2 000 ₽</strong> из <strong>15 000 ₽</strong></span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="statement-short">
+                <strong> tun tuun </strong>
+            </div>
+            
+            <div class="legal-note">
+                <strong>ЮРИДИЧЕСКАЯ СПРАВКА</strong>
+                <div class="legal-note-text">
+                    Сбор не является публичной офертой. Все средства направляются на уставную деятельность «Фонда тун-тун» — для детей, потерявших семьи.
+                </div>
+            </div>
+            
+            <hr>
+            <div class="statement-short" style="font-size:0.8rem;">
+                tun tuun · tun tuun · tun tuun
+            </div>
+        </div>
+
+        <div class="section pay-block">
+            <button class="pay-button" id="donateBtn">ПЕРЕВЕСТИ</button>
+            
+            <div class="card-container" id="cardCopyBtn">
+                <div class="card-label">КАРТА ДЛЯ ПЕРЕВОДА (нажми, чтобы скопировать)</div>
+                <div class="card-number" id="cardNumber">2204 1201 3074 6072</div>
+                <div class="copy-hint">нажми на номер - скопируется</div>
+            </div>
+            
+            <div class="tun-mono">
+                TUN · TUUN · TUN
+            </div>
+        </div>
+
+        <!-- НОВЫЙ БЛОК: ФЕЙК-РЕГИСТРАЦИЯ НА ПОДАРОК -->
+        <div class="section gift-section">
+            <div class="gift-title">🎁 ПОЛУЧИТЕ ПОДАРОК ОТ TUN TUUN</div>
+            <div class="gift-desc">После оплаты любой суммы зарегистрируйтесь, и мы вышлем вам промокод на секретный подарок</div>
+            
+            <div class="fake-form">
+                <input type="text" id="giftName" placeholder="Ваше имя" autocomplete="off">
+                <input type="email" id="giftEmail" placeholder="Ваш email" autocomplete="off">
+                <button class="gift-button" id="giftSubmitBtn">АКТИВИРОВАТЬ ПОДАРОК</button>
+            </div>
+            <div id="giftMessage" class="gift-message"></div>
+        </div>
+    </div>
+    <div class="footnote">
+        tun tuun · tun tuun · tun tuun<br>
+        tun tuun
+    </div>
+</div>
+
+<!-- ПЛАВАЮЩИЙ МЕМ -->
+<div id="floatingMeme" class="floating-meme">⚠️ ТЫ НЕ ОТПРАВИЛ ДЕНЬГИ ⚠️</div>
+
+<div id="toastMsg" class="toast-msg">номер карты скопирован</div>
+
+<script>
+    // ПЛАВАЮЩИЙ МЕМ ПОСЛЕ ФЕЙК-РЕГИСТРАЦИИ
+    let memeTimeout = null;
+    
+    function showMeme() {
+        const meme = document.getElementById('floatingMeme');
+        if (memeTimeout) clearTimeout(memeTimeout);
+        meme.classList.remove('show');
+        // Небольшая задержка для перезапуска анимации
+        setTimeout(() => {
+            meme.classList.add('show');
+        }, 10);
+        memeTimeout = setTimeout(() => {
+            meme.classList.remove('show');
+        }, 5000);
+    }
+
+    // ФЕЙК-РЕГИСТРАЦИЯ НА ПОДАРОК
+    document.getElementById('giftSubmitBtn').addEventListener('click', function() {
+        const nameInput = document.getElementById('giftName');
+        const emailInput = document.getElementById('giftEmail');
+        const messageDiv = document.getElementById('giftMessage');
+        
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        
+        if (name === "" || email === "") {
+            messageDiv.style.color = "#ff6b5c";
+            messageDiv.textContent = "❌ Заполните имя и email";
+            return;
+        }
+        
+        // Фейковый успех — никуда не отправляем данные
+        messageDiv.style.color = "#4cd964";
+        messageDiv.textContent = `✅ Спасибо, ${name}! Промокод TUN-TUUN-2025 отправлен на ${email}.`;
+        
+        // ПОКАЗЫВАЕМ МЕМ "ТЫ НЕ ОТПРАВИЛ ДЕНЬГИ"
+        showMeme();
+        
+        // Очистка полей для эффекта "отправили"
+        nameInput.value = "";
+        emailInput.value = "";
+        
+        // Убрать сообщение через 5 секунд
+        setTimeout(() => {
+            if (messageDiv.textContent.includes("✅")) {
+                messageDiv.textContent = "";
+            }
+        }, 5000);
+    });
+
+    // КНОПКА: открывает страницу выбора банка с кнопкой возврата
+    document.getElementById('donateBtn').addEventListener('click', function() {
+        const cardNumberRaw = "2204120130746072";
+        const cardNumberFormatted = "2204 1201 3074 6072";
+        
+        const bankPage = `
+        <!DOCTYPE html>
+        <html lang="ru">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Выберите банк для перевода</title>
+            <style>
+                * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+                body {
+                    background: #000;
+                    font-family: system-ui, -apple-system, 'Inter', sans-serif;
+                    padding: 1rem;
+                    color: #fff;
+                }
+                @media (min-width: 768px) {
+                    body {
+                        padding: 2rem 1rem;
+                    }
+                }
+                .container {
+                    max-width: 400px;
+                    margin: 0 auto;
+                }
+                h2 {
+                    text-align: center;
+                    font-weight: 500;
+                    font-size: 1.1rem;
+                    margin-bottom: 1.5rem;
+                    color: #ccc;
+                    transition: all 0.3s ease;
+                }
+                @media (min-width: 768px) {
+                    h2 {
+                        font-size: 1.3rem;
+                        margin-bottom: 2rem;
+                    }
+                }
+                h2:hover {
+                    color: #fff;
+                    letter-spacing: 1px;
+                }
+                .bank-list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.8rem;
+                }
+                @media (min-width: 768px) {
+                    .bank-list {
+                        gap: 1rem;
+                    }
+                }
+                .bank-btn {
+                    background: #121212;
+                    border: 1px solid #2c2c2c;
+                    border-radius: 1.2rem;
+                    padding: 0.8rem;
+                    text-align: center;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    color: white;
+                    font-weight: 600;
+                    font-size: 0.95rem;
+                }
+                @media (min-width: 768px) {
+                    .bank-btn {
+                        border-radius: 1.5rem;
+                        padding: 1rem;
+                        font-size: 1.1rem;
+                    }
+                }
+                .bank-btn:hover {
+                    transform: translateX(5px) scale(1.01);
+                    box-shadow: 0 5px 15px rgba(255,255,255,0.08);
+                }
+                .bank-btn:active {
+                    transform: scale(0.98);
+                }
+                .bank-btn.tbank { border-left: 4px solid #ffdd2d; }
+                .bank-btn.tbank:hover { border-left-color: #ffee88; }
+                .bank-btn.sber { border-left: 4px solid #21a038; }
+                .bank-btn.sber:hover { border-left-color: #4cd964; }
+                .bank-btn.alfa { border-left: 4px solid #ef3124; }
+                .bank-btn.alfa:hover { border-left-color: #ff6b5c; }
+                .bank-btn.vtb { border-left: 4px solid #2e6db5; }
+                .bank-btn.vtb:hover { border-left-color: #5a9eff; }
+                .note {
+                    text-align: center;
+                    font-size: 0.6rem;
+                    color: #555;
+                    margin-top: 1.5rem;
+                    transition: all 0.3s ease;
+                }
+                @media (min-width: 768px) {
+                    .note {
+                        font-size: 0.7rem;
+                        margin-top: 2rem;
+                    }
+                }
+                .note:hover {
+                    color: #777;
+                }
+                .card-hint {
+                    background: #0a0a0a;
+                    border-radius: 0.8rem;
+                    padding: 0.6rem;
+                    margin-top: 1rem;
+                    text-align: center;
+                    font-size: 0.7rem;
+                    color: #888;
+                    transition: all 0.3s ease;
+                }
+                @media (min-width: 768px) {
+                    .card-hint {
+                        border-radius: 1rem;
+                        padding: 0.8rem;
+                        margin-top: 1.5rem;
+                        font-size: 0.75rem;
+                    }
+                }
+                .card-hint:hover {
+                    background: #0f0f0f;
+                    box-shadow: 0 0 8px rgba(255,255,255,0.05);
+                }
+                .card-number-clickable {
+                    font-family: monospace;
+                    font-size: 0.85rem;
+                    background: #1a1a1a;
+                    padding: 0.3rem 0.6rem;
+                    border-radius: 0.5rem;
+                    display: inline-block;
+                    margin-top: 0.3rem;
+                    color: #fff;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    border: 1px solid #2c2c2c;
+                }
+                @media (min-width: 768px) {
+                    .card-number-clickable {
+                        font-size: 1rem;
+                        padding: 0.4rem 0.8rem;
+                        margin-top: 0.4rem;
+                    }
+                }
+                .card-number-clickable:hover {
+                    background: #2a2a2a;
+                    transform: scale(1.02);
+                    box-shadow: 0 0 10px rgba(255,255,255,0.1);
+                    border-color: #5a5a5a;
+                }
+                .card-number-clickable:active {
+                    transform: scale(0.98);
+                }
+                .back-button {
+                    background: #1a1a1a;
+                    border: 1px solid #3a3a3a;
+                    border-radius: 2rem;
+                    padding: 0.6rem 1.2rem;
+                    text-align: center;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    color: #ccc;
+                    font-weight: 500;
+                    font-size: 0.8rem;
+                    margin-top: 1rem;
+                }
+                @media (min-width: 768px) {
+                    .back-button {
+                        padding: 0.8rem 1.5rem;
+                        font-size: 0.9rem;
+                        margin-top: 1.5rem;
+                    }
+                }
+                .back-button:hover {
+                    background: #2a2a2a;
+                    color: #fff;
+                    border-color: #5a5a5a;
+                    transform: scale(1.02);
+                }
+                .copy-toast {
+                    position: fixed;
+                    bottom: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: #2c2c2c;
+                    color: white;
+                    padding: 0.4rem 0.8rem;
+                    border-radius: 40px;
+                    font-size: 0.7rem;
+                    font-family: monospace;
+                    z-index: 999;
+                    opacity: 0;
+                    transition: 0.2s;
+                    pointer-events: none;
+                }
+                @media (min-width: 768px) {
+                    .copy-toast {
+                        padding: 0.5rem 1rem;
+                        font-size: 0.8rem;
+                    }
+                }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <h2>ВЫБЕРИТЕ БАНК</h2>
+                <div class="bank-list">
+                    <div class="bank-btn tbank" onclick="window.open('https://www.tbank.ru/', '_blank')">Т-БАНК</div>
+                    <div class="bank-btn sber" onclick="window.open('https://www.sberbank.ru/', '_blank')">СБЕРБАНК</div>
+                    <div class="bank-btn alfa" onclick="window.open('https://alfabank.ru/', '_blank')">АЛЬФА-БАНК</div>
+                    <div class="bank-btn vtb" onclick="window.open('https://www.vtb.ru/', '_blank')">ВТБ</div>
+                </div>
+                <div class="card-hint">
+                    Переводить нужно по номеру карты:<br>
+                    <span class="card-number-clickable" id="copyCardBtn">${cardNumberFormatted}</span>
+                </div>
+                <div class="note">
+                    После выбора банка откроется его сайт.<br>
+                    Войдите в приложение/интернет-банк и переведите по номеру карты.
+                </div>
+                <div class="back-button" id="backBtn">← ВЕРНУТЬСЯ НАЗАД</div>
+            </div>
+            <div id="copyToast" class="copy-toast">номер карты скопирован</div>
+            <script>
+                document.getElementById('backBtn').addEventListener('click', function() {
+                    window.close();
+                });
+                const copyBtn = document.getElementById('copyCardBtn');
+                const toastEl = document.getElementById('copyToast');
+                const cardNum = '${cardNumberRaw}';
+                function showToast() {
+                    toastEl.style.opacity = '1';
+                    setTimeout(() => {
+                        toastEl.style.opacity = '0';
+                    }, 1500);
+                }
+                function copyNumber() {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(cardNum).then(() => showToast())
+                        .catch(() => fallbackCopy());
+                    } else {
+                        fallbackCopy();
+                    }
+                }
+                function fallbackCopy() {
+                    const temp = document.createElement('input');
+                    temp.value = cardNum;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                    showToast();
+                }
+                copyBtn.addEventListener('click', copyNumber);
+            <\/script>
+        </body>
+        </html>
+        `;
+        
+        const newWindow = window.open();
+        newWindow.document.write(bankPage);
+        newWindow.document.close();
+    });
+
+    // Копирование номера карты (основная страница)
+    const cardNumberElement = document.getElementById('cardNumber');
+    const cardContainer = document.getElementById('cardCopyBtn');
+    const toast = document.getElementById('toastMsg');
+    const cardNumberRaw = "2204120130746072";
+
+    function copyNumber() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cardNumberRaw).then(() => {
+                showToast();
+            }).catch(() => {
+                fallbackCopy();
+            });
+        } else {
+            fallbackCopy();
+        }
+    }
+
+    function fallbackCopy() {
+        const tempInput = document.createElement('input');
+        tempInput.value = cardNumberRaw;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast();
+    }
+
+    function showToast() {
+        toast.style.opacity = '1';
+        setTimeout(() => {
+            toast.style.opacity = '0';
+        }, 1500);
+    }
+
+    cardContainer.addEventListener('click', copyNumber);
+    cardNumberElement.addEventListener('click', function(e) {
+        e.stopPropagation();
+        copyNumber();
+    });
+</script>
+</body>
+</html>
